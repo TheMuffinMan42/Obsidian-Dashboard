@@ -19,3 +19,5 @@ Both can be found in the community plugins in obsidian directly.
 5. Enable the snippet in *Settings → Appearance → CSS snippets*, then open the note in Reading view.
 
 In the Banners reloaded settings, you can edit the `Content start margin` (mine is set to -170) to get the quotes to line up with the banner.
+
+For the weather API, you can download a free API key at https://openweathermap.org/
