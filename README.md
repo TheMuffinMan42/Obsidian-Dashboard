@@ -14,6 +14,7 @@ To use this dashboard you will need the following plugins:
 2. Copy `Dashboard.md` anywhere into your vault.
 3. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
 4. Enable the snippet in *Settings → Appearance → CSS snippets*, then open the note in Reading view.
+5. Make sure you add the property `cssclasses: dashboard-layout` to your frontmatter.
 
 For the weather API, you can download a free API key at https://openweathermap.org/
 
