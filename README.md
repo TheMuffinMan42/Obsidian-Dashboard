@@ -16,7 +16,7 @@ To use this dashboard you will need the following plugins:
 
 1. Download Dataview plugin, and enable javascript queries in the settings.
 2. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
-3. Enable the snippet in *Settings → Appearance → CSS snippets*, then open the note in Reading view.
+3. Enable the snippet in *Settings → Appearance → CSS snippets*.
 4. Copy `Dashboard.md` anywhere into your vault.
 5. Make sure you add the property `cssclasses: dashboard-layout` to your frontmatter.
 
