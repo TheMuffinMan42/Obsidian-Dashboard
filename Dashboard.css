@@ -7,11 +7,13 @@
 */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,299;1,299&display=swap');
 
 /* ──────────────────────────────────────────────
    DESIGN TOKENS
    ────────────────────────────────────────────── */
+
 :root {
   --komo-base:          #0d0e14;
   --komo-surface:       #111218;
@@ -36,7 +38,7 @@
 
   --komo-font:    'JetBrains Mono', 'Noto Sans JP', monospace;
   --komo-font-jp: 'Noto Sans JP', sans-serif;
-  --komo-quote-font:  'Crimson Pro', sans-serif;
+  --komo-quote-font:  'Crimson Pro', Georgia, serif;
 
   --komo-radius:  8px;
   --komo-gap:     14px;
@@ -45,20 +47,23 @@
 }
 
 /* FORCE THE NOTE CONTAINERS TO BE WIDE */
+
 .dashboard-layout .cm-sizer,
 .dashboard-layout .markdown-preview-sizer {
-  max-width: 1460px !important;
+  max-width: none !important;
   width: 100% !important;
 }
 
 /* Hides the properties section. */
+
 .dashboard-layout .metadata-container {
   display: none !important;
 }
 
 /* ──────────────────────────────────────────────
-   QUOTES BABY LETS TRY AND DO IT OURSELVES
+   QUOTES
    ────────────────────────────────────────────── */
+
 .komo-quotes {
   align-items: center;
   gap: var(--komo-gap);
@@ -94,27 +99,27 @@
 /* ──────────────────────────────────────────────
    OBSIDIAN READING VIEW RESET
    ────────────────────────────────────────────── */
+
 .komo-header-block,
-.komo-grid-block,
-.komo-bottom-block {
+.komo-grid-block {
   font-family: var(--komo-font) !important;
   color: var(--komo-text);
-  max-width: 1460px;
+  max-width: none;
   margin: 0 auto;
   padding: 0 4px;
 }
 
 .komo-header-block { padding-top: 4px; }
-.komo-bottom-block { padding-bottom: 20px; }
 
 /* Kill Obsidian paragraph margins inside our blocks */
+
 .komo-header-block p,
-.komo-grid-block p,
-.komo-bottom-block p { margin: 0 !important; }
+.komo-grid-block p { margin: 0 !important; }
 
 /* ──────────────────────────────────────────────
    HEADER BLOCK
    ────────────────────────────────────────────── */
+
 .komo-header {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -133,6 +138,7 @@
 .komo-header:hover { border-color: var(--komo-border-hover); }
 
 /* Sakura petal background glow */
+
 .komo-header::before {
   content: '桜';
   position: absolute;
@@ -147,6 +153,7 @@
 }
 
 /* Brand (left) */
+
 .komo-brand {
   display: flex;
   flex-direction: column;
@@ -170,6 +177,7 @@
 }
 
 .komo-title:focus { border-color: var(--komo-border-sakura); }
+
 .komo-title::before { content: '> '; color: var(--komo-muted); }
 
 .komo-mantra {
@@ -184,9 +192,11 @@
 }
 
 .komo-mantra:focus { color: var(--komo-sub); }
+
 .komo-mantra::before { content: '// '; }
 
 /* Clock (center) */
+
 .komo-clock-block {
   display: flex;
   flex-direction: column;
@@ -215,6 +225,7 @@
 .komo-date-en { color: var(--komo-muted); opacity: 1; }
 
 /* Header right */
+
 .komo-header-right {
   display: flex;
   flex-direction: column;
@@ -245,6 +256,7 @@
 }
 
 /* Stats pills */
+
 .komo-stats-row {
   display: flex;
   gap: 6px;
@@ -279,6 +291,7 @@
 }
 
 /* Divider */
+
 .komo-divider {
   height: 1px;
   background: linear-gradient(to right, transparent, var(--komo-sakura), transparent);
@@ -289,6 +302,7 @@
 /* ──────────────────────────────────────────────
    SHARED CARD STYLES
    ────────────────────────────────────────────── */
+
 .komo-card {
   background: var(--komo-surface);
   border: 1px solid var(--komo-border);
@@ -300,6 +314,7 @@
 .komo-card:hover { border-color: var(--komo-border-hover); }
 
 /* Section label */
+
 .komo-label {
   font-size: 0.6rem;
   font-weight: 500;
@@ -324,6 +339,7 @@
 /* ──────────────────────────────────────────────
    MAIN GRID BLOCK
    ────────────────────────────────────────────── */
+
 .komo-grid {
   display: grid;
   grid-template-columns: 250px auto;
@@ -332,49 +348,15 @@
 }
 
 /* LEFT COLUMN */
+
 .komo-col-left {
   display: flex;
   flex-direction: column;
   gap: var(--komo-gap);
 }
 
-/* Focus card */
-.komo-focus {
-  font-size: 1.1rem !important;
-  font-weight: 400 !important;
-  color: var(--komo-text) !important;
-  outline: none;
-  line-height: 1.5 !important;
-  cursor: text;
-  min-height: 60px;
-  caret-color: var(--komo-sakura);
-  font-family: 'Noto Sans JP', sans-serif !important;
-}
-
-/* force font inside contenteditable on every child element */
-.markdown-preview-view .komo-focus *,
-.markdown-reading-view .komo-focus *,
-.view-content .komo-focus *,
-.komo-focus div, .komo-focus p,
-.komo-focus span, .komo-focus font {
-  font-family: 'Noto Sans JP', sans-serif !important;
-  font-size: 1.1rem !important;
-  font-weight: 400 !important;
-  color: var(--komo-text) !important;
-  line-height: 1.5 !important;
-  background: transparent !important;
-  -webkit-text-fill-color: var(--komo-text) !important;
-}
-
-.komo-focus:empty::before {
-  content: attr(placeholder);
-  color: var(--komo-muted);
-  font-size: 0.85rem;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-weight: 300;
-}
-
 /* System quick actions */
+
 .komo-sys-card .komo-label { margin-bottom: 10px; }
 
 .komo-act-grid {
@@ -424,13 +406,16 @@
 /* ──────────────────────────────────────────────
    BIG WIDGETS (WEATHER + MUSIC)
    ────────────────────────────────────────────── */
+
 .komo-big-widget {
   min-height: 160px;
   position: relative;
 }
 
 /* Weather Big */
+
 .komo-weather-card { flex: 1; }
+
 .komo-weather-content {
   display: flex;
   flex-direction: column;
@@ -451,6 +436,7 @@
 }
 
 .komo-weather-settings:hover { opacity: 1; color: var(--komo-sakura); }
+
 .komo-weather-settings svg { width: 12px; height: 12px; }
 
 .komo-weather-setup {
@@ -514,6 +500,7 @@
 /* ──────────────────────────────────────────────
    CENTER — RELATED CARDS (BIG)
    ────────────────────────────────────────────── */
+
 .komo-col-center {
   display: flex;
   flex-direction: column;
@@ -559,6 +546,7 @@
 }
 
 .komo-cards-container::-webkit-scrollbar { width: 4px; }
+
 .komo-cards-container::-webkit-scrollbar-thumb { background: var(--komo-faint); border-radius: 2px; }
 
 .komo-cards-big {
@@ -593,29 +581,10 @@
   box-shadow: 0 4px 12px rgba(0,0,0,0.2);
 }
 
-.komo-card-img-wrap {
-  width: 100%;
-  height: 80px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 2.2rem;
-  margin-bottom: 12px;
-  border-radius: var(--komo-radius);
-  background: var(--komo-raised);
-  overflow: hidden;
-}
-
 .komo-card-img-wrap-big {
   pointer-events: none;
   height: 300px;
   font-size: 2.8rem;
-}
-
-.komo-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .komo-card-img-big {
@@ -624,22 +593,8 @@
   object-fit: cover;
 }
 
-.komo-card-content {
-  text-align: center;
-}
-
 .komo-card-content-big {
   text-align: center;
-}
-
-.komo-card-title {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--komo-text);
-  margin-bottom: 4px;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .komo-card-title-big {
@@ -687,6 +642,7 @@
 .komo-card-del:hover { color: var(--komo-red); border-color: var(--komo-red); }
 
 /* Card modal styles */
+
 .komo-card-modal { min-width: 380px; }
 
 .komo-card-form {
@@ -718,74 +674,10 @@
   color: var(--komo-text);
 }
 
-.komo-color-grid {
-  display: flex;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.komo-color-dot {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  cursor: pointer;
-  border: 2px solid transparent;
-  transition: all 0.15s;
-}
-
-.komo-color-dot:hover { transform: scale(1.1); }
-.komo-color-dot.active { border-color: var(--komo-text); box-shadow: 0 0 8px rgba(255,255,255,0.2); }
-
-/* Sunday color */
-.komo-cal-grid .komo-cal-dh:first-child,
-.komo-cal-grid .komo-cal-cell:nth-child(7n+1) { color: var(--komo-red); }
-
-/* Saturday */
-.komo-cal-grid .komo-cal-dh:last-child,
-.komo-cal-grid .komo-cal-cell:nth-child(7n) { color: var(--komo-lavender); }
-
-.komo-cal-cell {
-  text-align: center;
-  font-size: 0.63rem;
-  color: var(--komo-sub);
-  padding: 4px 2px;
-  border-radius: 2px;
-  cursor: pointer;
-  border: 1px solid transparent;
-  transition: all 0.12s;
-  line-height: 1;
-  position: relative;
-  min-height: 28px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-.komo-cal-cell:hover {
-  border-color: var(--komo-border-hover);
-  color: var(--komo-text);
-}
-
-.komo-cal-cell.empty {
-  cursor: default;
-  pointer-events: none;
-}
-
-.komo-cal-cell.today {
-  background: rgba(245, 194, 231, 0.12);
-  border-color: rgba(245, 194, 231, 0.35);
-  color: var(--komo-sakura);
-  font-weight: 600;
-}
-
-.komo-cal-day-num {
-  margin-bottom: 2px;
-}
-
 /* ──────────────────────────────────────────────
    MODAL
    ────────────────────────────────────────────── */
+
 .komo-modal-overlay {
   position: fixed;
   inset: 0;
@@ -837,33 +729,8 @@
 
 .komo-modal-search:focus { border-color: var(--komo-border-sakura); }
 
-.komo-modal-list {
-  max-height: 260px;
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--komo-faint) transparent;
-  border: 1px solid var(--komo-border);
-  border-radius: var(--komo-radius);
-}
-
-.komo-modal-item {
-  padding: 8px 12px;
-  font-size: 0.75rem;
-  color: var(--komo-sub);
-  cursor: pointer;
-  border-bottom: 1px solid var(--komo-border);
-  transition: all 0.1s;
-  font-family: var(--komo-font);
-}
-
-.komo-modal-item:last-child { border-bottom: none; }
-.komo-modal-item:hover { background: var(--komo-overlay); color: var(--komo-text); }
-.komo-modal-item.active {
-  color: var(--komo-teal);
-  background: rgba(137, 220, 235, 0.05);
-}
-
 /* Modal buttons */
+
 .komo-modal-btns {
   display: flex;
   gap: 8px;
@@ -916,6 +783,7 @@
 }
 
 /* Confirm modal styles */
+
 .komo-confirm-modal {
   text-align: center;
   padding: 28px 24px;
@@ -954,77 +822,36 @@
 }
 
 /* ──────────────────────────────────────────────
-   CONTEXT MENU
-   ────────────────────────────────────────────── */
-.komo-ctx-menu {
-  position: fixed;
-  z-index: 9999;
-  background: var(--komo-surface);
-  border: 1px solid var(--komo-border-hover);
-  border-radius: var(--komo-radius);
-  box-shadow: var(--komo-shadow);
-  min-width: 120px;
-  overflow: hidden;
-}
-
-.komo-ctx-item {
-  padding: 8px 14px;
-  font-size: 0.72rem;
-  color: var(--komo-sub);
-  cursor: pointer;
-  font-family: var(--komo-font);
-  letter-spacing: 0.04em;
-  transition: background 0.1s;
-}
-
-.komo-ctx-item:hover { background: var(--komo-overlay); color: var(--komo-text); }
-.komo-ctx-del:hover { color: var(--komo-red) !important; }
-
-
-/* ──────────────────────────────────────────────
    ANIMATIONS
    ────────────────────────────────────────────── */
+
 @keyframes komo-fade-in {
   from { opacity: 0; transform: translateY(6px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 .komo-header-block { animation: komo-fade-in 0.35s ease; }
-.komo-grid-block   { animation: komo-fade-in 0.4s ease 0.05s both; }
-.komo-bottom-block { animation: komo-fade-in 0.45s ease 0.1s both; }
 
-@keyframes komo-pulse-dot {
-  0%, 100% { box-shadow: 0 0 4px rgba(245,194,231,0.3); }
-  50%       { box-shadow: 0 0 10px rgba(245,194,231,0.6); }
-}
-
-.komo-dot.on { animation: komo-pulse-dot 2s ease infinite; }
+.komo-grid-block { animation: komo-fade-in 0.4s ease 0.05s both; }
 
 /* ──────────────────────────────────────────────
    RESPONSIVE ADJUSTMENTS
    ────────────────────────────────────────────── */
+
 @media (max-width: 900px) {
   .komo-header {
     grid-template-columns: 1fr 1fr;
     grid-template-rows: auto auto;
   }
+
   .komo-clock-block {
     grid-column: 1 / -1;
     order: -1;
     align-items: center;
   }
+
   .komo-grid {
     grid-template-columns: 1fr 1fr;
-  }
-  .komo-col-right {
-    display: none;
-  }
-  .komo-week-hdr,
-  .komo-habit-row {
-    grid-template-columns: 100px repeat(7, 24px) 36px;
-  }
-  .komo-bottom-row {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -1062,7 +889,6 @@
   transition: border-color 0.15s ease;
   font-family: inherit;
 }
-
 
 .komo-todo-input:focus,
 .komo-search-input:focus {
@@ -1114,6 +940,7 @@
 }
 
 .komo-todo-row:hover .komo-todo-del { opacity: 0.6; }
+
 .komo-todo-del:hover { opacity: 1; color: var(--komo-red); }
 
 .komo-todo-empty {
@@ -1122,6 +949,7 @@
 }
 
 /* ── Search box ── */
+
 .komo-search-box {
   display: flex;
   flex-direction: column;
@@ -1130,6 +958,7 @@
 }
 
 .komo-search-field {
+  position: relative;
   width: 100%;
   align-self: stretch;
 }
@@ -1149,7 +978,6 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
   padding: 4px;
 }
-
 
 .komo-search-box .komo-search-input {
   width: 100%;
@@ -1183,8 +1011,3 @@
   opacity: 0.45;
   font-size: 0.85rem;
 }
-
-
-
-
-
