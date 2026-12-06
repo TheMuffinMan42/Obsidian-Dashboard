@@ -15,9 +15,9 @@ To use this dashboard you will need the following plugins:
 ## How to install & use
 
 1. Download Dataview plugin, and enable javascript queries in the settings.
-2. Copy `Dashboard.md` anywhere into your vault.
-3. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
-4. Enable the snippet in *Settings → Appearance → CSS snippets*, then open the note in Reading view.
+2. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
+3. Enable the snippet in *Settings → Appearance → CSS snippets*, then open the note in Reading view.
+4. Copy `Dashboard.md` anywhere into your vault.
 5. Make sure you add the property `cssclasses: dashboard-layout` to your frontmatter.
 
 For the weather API, you can download a free API key at https://openweathermap.org/
@@ -25,3 +25,5 @@ For the weather API, you can download a free API key at https://openweathermap.o
 ## Additional Info
 
 For the banner, I use Banners Reloaded by dgcreations00 https://github.com/dgcreations00/obsidian-banners-reloaded. If you use this plugin, you can change `Content start margin` in its settings to move the quotes to overlay over the banner itself, which is how I've got it set up.
+
+Turning off `Readable line length` in Obsidian Settings → Editor makes it so that there is no difference in the dashboard between edit and reading view, but it affects your whole vault. Turn it on or off depending on your preference.
