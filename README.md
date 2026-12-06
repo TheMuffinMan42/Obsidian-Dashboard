@@ -6,6 +6,7 @@ Based on Dashboard-Komorebi by InlitX https://github.com/InlitX/Obsidian-Dashboa
 
 To use this dashboard you will need the following plugins:
 - Dataview
+- Quickadd (optional)
 
 ## How to install & use
 
