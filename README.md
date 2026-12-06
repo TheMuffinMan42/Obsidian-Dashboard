@@ -21,7 +21,7 @@ To use this dashboard you will need the following plugins:
 5. Copy the contents of `Dashboard.md` into the same note.
 6. Enjoy!
 
-For the weather API, you can download a free API key at https://openweathermap.org/
+For the weather API, you can download a free API key at https://openweathermap.org/. It might take about half an hour before it starts working.
 
 ## Additional Info
 
