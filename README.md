@@ -2,7 +2,7 @@
 
 Based on Dashboard-Komorebi by InlitX https://github.com/InlitX/Obsidian-Dashboard-Gallery/tree/main
 
-![Dashboard screenshot](images/example_dashboard.png)
+![Dashboard screenshot](example_dashboard.png)
 
 ## Required Plugins
 
