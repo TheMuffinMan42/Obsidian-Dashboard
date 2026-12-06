@@ -135,7 +135,7 @@ ACTIONS.forEach(a => {
     btn.addEventListener('click', () => {
         if (a.lbl === 'daily') {
             const today = new Date();
-            const dateStr = today.toISOString().split('T')[0];
+            const dateStr = moment().format('YYYY-MM-DD');
             const fileName = dateStr + '.md';
             const existingFile = app.vault.getAbstractFileByPath(fileName);
             if (existingFile) {
@@ -249,7 +249,7 @@ function showWeatherSettings() {
     cityRow.createEl('label', { text: 'city' });
     const cityInput = cityRow.createEl('input', {
         cls: 'komo-modal-search',
-        attr: { placeholder: 'city name...', value: localStorage.getItem('komo-weather-city') || 'barcelona' }
+        attr: { placeholder: 'city name...', value: localStorage.getItem('komo-weather-city') || 'london' }
     });
 
     const unitRow = form.createDiv({ cls: 'komo-form-row' });
@@ -267,7 +267,7 @@ function showWeatherSettings() {
     cancelBtn.addEventListener('click', () => overlay.remove());
     saveBtn.addEventListener('click', () => {
         localStorage.setItem('komo-weather-api-key', apiInput.value.trim());
-        localStorage.setItem('komo-weather-city', cityInput.value.trim() || 'barcelona');
+        localStorage.setItem('komo-weather-city', cityInput.value.trim() || 'london');
         localStorage.setItem('komo-weather-units', unitSelect.value);
         renderWeather();
         overlay.remove();
