@@ -2,7 +2,7 @@
 
 Based on Dashboard-Komorebi by InlitX https://github.com/InlitX/Obsidian-Dashboard-Gallery/tree/main
 
-# Required Plugins
+## Required Plugins
 
 To use this dashboard you will need the following plugins:
 - Dataview
@@ -10,7 +10,7 @@ To use this dashboard you will need the following plugins:
 
 Both can be found in the community plugins in obsidian directly. 
 
-# How to install & use
+## How to install & use
 
 1. Download Dataview plugin from Obsidian, and enable javascript queries in the settings.
 2. Download Banners reloaded plugin.
