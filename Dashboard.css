@@ -1,0 +1,1190 @@
+/*
+  Dashboard-Komorebi.css
+  木漏れ日 — Sunlight filtering through leaves
+  Arch Linux ricing meets anime minimalism
+  Catppuccin Mocha palette · JetBrains Mono
+  Designed by InlitX
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,299;1,299&display=swap');
+
+/* ──────────────────────────────────────────────
+   DESIGN TOKENS
+   ────────────────────────────────────────────── */
+:root {
+  --komo-base:          #0d0e14;
+  --komo-surface:       #111218;
+  --komo-overlay:       #181920;
+  --komo-raised:        #1e1f29;
+  --komo-border:        rgba(203, 166, 247, 0.13);
+  --komo-border-hover:  rgba(203, 166, 247, 0.32);
+  --komo-border-sakura: rgba(245, 194, 231, 0.26);
+
+  --komo-sakura:   #87CEEB;
+  --komo-lavender: #87CEEB;
+  --komo-teal:     #89dceb;
+  --komo-yellow:   #f9e2af;
+  --komo-red:      #f38ba8;
+  --komo-green:    #a6e3a1;
+  --komo-peach:    #fab387;
+
+  --komo-text:    #cdd6f4;
+  --komo-sub:     #87CEEB;
+  --komo-muted:   #585b70;
+  --komo-faint:   #313244;
+
+  --komo-font:    'JetBrains Mono', 'Noto Sans JP', monospace;
+  --komo-font-jp: 'Noto Sans JP', sans-serif;
+  --komo-quote-font:  'Crimson Pro', sans-serif;
+
+  --komo-radius:  8px;
+  --komo-gap:     14px;
+  --komo-pad:     18px;
+  --komo-shadow:  0 2px 20px rgba(0,0,0,0.45);
+}
+
+/* FORCE THE NOTE CONTAINERS TO BE WIDE */
+.dashboard-layout .cm-sizer,
+.dashboard-layout .markdown-preview-sizer {
+  max-width: 1460px !important;
+  width: 100% !important;
+}
+
+/* Hides the properties section. */
+.dashboard-layout .metadata-container {
+  display: none !important;
+}
+
+/* ──────────────────────────────────────────────
+   QUOTES BABY LETS TRY AND DO IT OURSELVES
+   ────────────────────────────────────────────── */
+.komo-quotes {
+  align-items: center;
+  gap: var(--komo-gap);
+  padding: 30px 26px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+}
+
+.komo-quote-text {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  position: relative;
+  top: -30px;
+  font-family: var(--komo-quote-font);
+  font-style: italic;
+  font-size: 35px;
+
+}
+
+.komo-quote-author {
+  display: flex;
+  justify-content: left;
+  align-items: left;
+  position: relative;
+  top: -35px;
+  font-family: var(--komo-quote-font);
+  font-size: 30px;
+
+}
+
+/* ──────────────────────────────────────────────
+   OBSIDIAN READING VIEW RESET
+   ────────────────────────────────────────────── */
+.komo-header-block,
+.komo-grid-block,
+.komo-bottom-block {
+  font-family: var(--komo-font) !important;
+  color: var(--komo-text);
+  max-width: 1460px;
+  margin: 0 auto;
+  padding: 0 4px;
+}
+
+.komo-header-block { padding-top: 4px; }
+.komo-bottom-block { padding-bottom: 20px; }
+
+/* Kill Obsidian paragraph margins inside our blocks */
+.komo-header-block p,
+.komo-grid-block p,
+.komo-bottom-block p { margin: 0 !important; }
+
+/* ──────────────────────────────────────────────
+   HEADER BLOCK
+   ────────────────────────────────────────────── */
+.komo-header {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--komo-gap);
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  padding: 20px 26px;
+  margin-bottom: 10px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.15s ease;
+}
+
+.komo-header:hover { border-color: var(--komo-border-hover); }
+
+/* Sakura petal background glow */
+.komo-header::before {
+  content: '桜';
+  position: absolute;
+  right: -20px; bottom: -0px;
+  font-size: 180px;
+  color: var(--komo-sakura);
+  opacity: 0.1;
+  font-family: var(--komo-font-jp);
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+/* Brand (left) */
+.komo-brand {
+  display: flex;
+  flex-direction: column;
+  gap:4px;
+}
+
+.komo-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--komo-sakura);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  cursor: text;
+  outline: none;
+  border-bottom: 1px dashed transparent;
+  transition: border-color 0.2s;
+  caret-color: var(--komo-sakura);
+  -webkit-background-clip: unset;
+  background-clip: unset;
+  -webkit-text-fill-color: unset;
+}
+
+.komo-title:focus { border-color: var(--komo-border-sakura); }
+.komo-title::before { content: '> '; color: var(--komo-muted); }
+
+.komo-mantra {
+  font-size: 0.72rem;
+  color: var(--komo-muted);
+  letter-spacing: 0.04em;
+  cursor: text;
+  outline: none;
+  caret-color: var(--komo-sub);
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+
+.komo-mantra:focus { color: var(--komo-sub); }
+.komo-mantra::before { content: '// '; }
+
+/* Clock (center) */
+.komo-clock-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.komo-time {
+  font-size: 2.4rem;
+  font-weight: 600;
+  color: var(--komo-text);
+  letter-spacing: 0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.komo-date {
+  font-size: 0.68rem;
+  color: var(--komo-muted);
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+.komo-sep { opacity: 0.4; margin: 0 4px; }
+
+.komo-date-en { color: var(--komo-muted); opacity: 1; }
+
+/* Header right */
+.komo-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.komo-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.komo-greet-jp {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--komo-lavender);
+  font-family: var(--komo-font);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.komo-greet-en {
+  font-size: 0.68rem;
+  color: var(--komo-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Stats pills */
+.komo-stats-row {
+  display: flex;
+  gap: 6px;
+}
+
+.komo-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--komo-overlay);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  padding: 6px 12px;
+  min-width: 48px;
+  transition: border-color 0.2s;
+}
+
+.komo-pill:hover { border-color: var(--komo-border-hover); }
+
+.komo-pill-num {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--komo-text);
+  line-height: 1;
+}
+
+.komo-pill-lbl {
+  font-size: 0.58rem;
+  color: var(--komo-muted);
+  letter-spacing: 0.06em;
+  margin-top: 2px;
+}
+
+/* Divider */
+.komo-divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--komo-sakura), transparent);
+  opacity: 0.12;
+  margin: 2px 0 10px;
+}
+
+/* ──────────────────────────────────────────────
+   SHARED CARD STYLES
+   ────────────────────────────────────────────── */
+.komo-card {
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  padding: var(--komo-pad);
+  transition: border-color 0.2s;
+}
+
+.komo-card:hover { border-color: var(--komo-border-hover); }
+
+/* Section label */
+.komo-label {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: var(--komo-sakura);
+  opacity: 0.75;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  font-family: var(--komo-font);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.komo-label::before {
+  content: '//';
+  color: var(--komo-muted);
+  opacity: 0.6;
+  font-family: var(--komo-font);
+}
+
+/* ──────────────────────────────────────────────
+   MAIN GRID BLOCK
+   ────────────────────────────────────────────── */
+.komo-grid {
+  display: grid;
+  grid-template-columns: 250px auto;
+  gap: var(--komo-gap);
+  margin-bottom: var(--komo-gap);
+}
+
+/* LEFT COLUMN */
+.komo-col-left {
+  display: flex;
+  flex-direction: column;
+  gap: var(--komo-gap);
+}
+
+/* Focus card */
+.komo-focus {
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+  color: var(--komo-text) !important;
+  outline: none;
+  line-height: 1.5 !important;
+  cursor: text;
+  min-height: 60px;
+  caret-color: var(--komo-sakura);
+  font-family: 'Noto Sans JP', sans-serif !important;
+}
+
+/* force font inside contenteditable on every child element */
+.markdown-preview-view .komo-focus *,
+.markdown-reading-view .komo-focus *,
+.view-content .komo-focus *,
+.komo-focus div, .komo-focus p,
+.komo-focus span, .komo-focus font {
+  font-family: 'Noto Sans JP', sans-serif !important;
+  font-size: 1.1rem !important;
+  font-weight: 400 !important;
+  color: var(--komo-text) !important;
+  line-height: 1.5 !important;
+  background: transparent !important;
+  -webkit-text-fill-color: var(--komo-text) !important;
+}
+
+.komo-focus:empty::before {
+  content: attr(placeholder);
+  color: var(--komo-muted);
+  font-size: 0.85rem;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+}
+
+/* System quick actions */
+.komo-sys-card .komo-label { margin-bottom: 10px; }
+
+.komo-act-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 6px;
+}
+
+.komo-act-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 4px;
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  background: var(--komo-overlay);
+}
+
+.komo-act-btn:hover {
+  border-color: var(--komo-sakura);
+  background: rgba(245, 194, 231, 0.05);
+  transform: translateY(-1px);
+}
+
+.komo-act-icon {
+  color: var(--komo-lavender);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.komo-act-icon svg { width: 15px; height: 15px; }
+
+.komo-act-lbl {
+  font-size: 0.57rem;
+  color: var(--komo-muted);
+  letter-spacing: 0.06em;
+  text-align: center;
+}
+
+.komo-act-btn:hover .komo-act-lbl { color: var(--komo-sub); }
+
+/* ──────────────────────────────────────────────
+   BIG WIDGETS (WEATHER + MUSIC)
+   ────────────────────────────────────────────── */
+.komo-big-widget {
+  min-height: 160px;
+  position: relative;
+}
+
+/* Weather Big */
+.komo-weather-card { flex: 1; }
+.komo-weather-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.komo-weather-settings {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  cursor: pointer;
+  color: var(--komo-muted);
+  font-size: 0.7rem;
+  opacity: 0.5;
+  transition: opacity 0.15s;
+}
+
+.komo-weather-settings:hover { opacity: 1; color: var(--komo-sakura); }
+.komo-weather-settings svg { width: 12px; height: 12px; }
+
+.komo-weather-setup {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--komo-muted);
+  cursor: pointer;
+  padding: 30px 20px;
+  transition: color 0.15s;
+}
+
+.komo-weather-setup:hover { color: var(--komo-sakura); }
+
+.komo-weather-main-big {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+
+.komo-weather-big-icon {
+  font-size: 3.5rem;
+  line-height: 1;
+}
+
+.komo-weather-temp-wrap {
+  text-align: left;
+}
+
+.komo-weather-temp-big {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: var(--komo-text);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.komo-weather-city-big {
+  font-size: 0.75rem;
+  color: var(--komo-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-top: 4px;
+}
+
+.komo-weather-desc-big {
+  font-size: 0.8rem;
+  color: var(--komo-muted);
+  text-transform: capitalize;
+  text-align: center;
+}
+
+.komo-weather-error {
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--komo-red);
+  padding: 40px 20px;
+}
+
+/* ──────────────────────────────────────────────
+   CENTER — RELATED CARDS (BIG)
+   ────────────────────────────────────────────── */
+.komo-col-center {
+  display: flex;
+  flex-direction: column;
+  gap: var(--komo-gap);
+}
+
+.komo-cards-card { flex: 1; }
+
+.komo-cards-hdr {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.komo-cards-hdr .komo-label { margin-bottom: 0; }
+
+.komo-add-card-btn {
+  font-size: 0.6rem;
+  color: var(--komo-muted);
+  cursor: pointer;
+  padding: 4px 10px;
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  transition: all 0.15s;
+  background: var(--komo-overlay);
+}
+
+.komo-add-card-btn:hover {
+  color: var(--komo-sakura);
+  border-color: var(--komo-border-sakura);
+  background: rgba(245, 194, 231, 0.08);
+}
+
+.komo-cards-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 16px;
+  max-height: 1000px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--komo-faint) transparent;
+}
+
+.komo-cards-container::-webkit-scrollbar { width: 4px; }
+.komo-cards-container::-webkit-scrollbar-thumb { background: var(--komo-faint); border-radius: 2px; }
+
+.komo-cards-big {
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+}
+
+.komo-cards-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 80px 20px;
+  color: var(--komo-muted);
+  font-size: 0.85rem;
+  grid-column: 1 / -1;
+}
+
+.komo-related-card {
+  padding: 0px;
+  transition: all 0.15s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.komo-card-big {
+  min-height: 160px;
+}
+
+.komo-related-card:hover {
+  border-color: var(--komo-border-hover);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.komo-card-img-wrap {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  margin-bottom: 12px;
+  border-radius: var(--komo-radius);
+  background: var(--komo-raised);
+  overflow: hidden;
+}
+
+.komo-card-img-wrap-big {
+  pointer-events: none;
+  height: 300px;
+  font-size: 2.8rem;
+}
+
+.komo-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.komo-card-img-big {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.komo-card-content {
+  text-align: center;
+}
+
+.komo-card-content-big {
+  text-align: center;
+}
+
+.komo-card-title {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--komo-text);
+  margin-bottom: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.komo-card-title-big {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--komo-text);
+  margin-bottom: 6px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.komo-card-actions {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+.komo-related-card:hover .komo-card-actions { opacity: 1; }
+
+.komo-card-action {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: var(--komo-muted);
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.1s;
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border);
+}
+
+.komo-card-action:hover {
+  color: var(--komo-text);
+  background: var(--komo-raised);
+}
+
+.komo-card-del:hover { color: var(--komo-red); border-color: var(--komo-red); }
+
+/* Card modal styles */
+.komo-card-modal { min-width: 380px; }
+
+.komo-card-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.komo-form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.komo-form-row label {
+  font-size: 0.6rem;
+  color: var(--komo-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.komo-form-row select {
+  cursor: pointer;
+}
+
+.komo-form-row select option {
+  background: var(--komo-surface);
+  color: var(--komo-text);
+}
+
+.komo-color-grid {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.komo-color-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: all 0.15s;
+}
+
+.komo-color-dot:hover { transform: scale(1.1); }
+.komo-color-dot.active { border-color: var(--komo-text); box-shadow: 0 0 8px rgba(255,255,255,0.2); }
+
+/* Sunday color */
+.komo-cal-grid .komo-cal-dh:first-child,
+.komo-cal-grid .komo-cal-cell:nth-child(7n+1) { color: var(--komo-red); }
+
+/* Saturday */
+.komo-cal-grid .komo-cal-dh:last-child,
+.komo-cal-grid .komo-cal-cell:nth-child(7n) { color: var(--komo-lavender); }
+
+.komo-cal-cell {
+  text-align: center;
+  font-size: 0.63rem;
+  color: var(--komo-sub);
+  padding: 4px 2px;
+  border-radius: 2px;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: all 0.12s;
+  line-height: 1;
+  position: relative;
+  min-height: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.komo-cal-cell:hover {
+  border-color: var(--komo-border-hover);
+  color: var(--komo-text);
+}
+
+.komo-cal-cell.empty {
+  cursor: default;
+  pointer-events: none;
+}
+
+.komo-cal-cell.today {
+  background: rgba(245, 194, 231, 0.12);
+  border-color: rgba(245, 194, 231, 0.35);
+  color: var(--komo-sakura);
+  font-weight: 600;
+}
+
+.komo-cal-day-num {
+  margin-bottom: 2px;
+}
+
+/* ──────────────────────────────────────────────
+   MODAL
+   ────────────────────────────────────────────── */
+.komo-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.komo-modal {
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border-hover);
+  border-radius: 4px;
+  padding: 20px;
+  min-width: 320px;
+  max-width: 420px;
+  width: 90%;
+  box-shadow: var(--komo-shadow);
+}
+
+.komo-modal-title {
+  font-size: 0.7rem;
+  color: var(--komo-sakura);
+  letter-spacing: 0.1em;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+.komo-modal-title::before { content: '// '; color: var(--komo-muted); }
+
+.komo-modal-search {
+  height: auto;
+  width: 100%;
+  background: var(--komo-overlay);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  color: var(--komo-text);
+  font-family: var(--komo-font);
+  font-size: 0.8rem;
+  padding: 8px 12px;
+  outline: none;
+  margin-bottom: 0;
+  box-sizing: border-box;
+  caret-color: var(--komo-sakura);
+  transition: border-color 0.15s;
+}
+
+.komo-modal-search:focus { border-color: var(--komo-border-sakura); }
+
+.komo-modal-list {
+  max-height: 260px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--komo-faint) transparent;
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+}
+
+.komo-modal-item {
+  padding: 8px 12px;
+  font-size: 0.75rem;
+  color: var(--komo-sub);
+  cursor: pointer;
+  border-bottom: 1px solid var(--komo-border);
+  transition: all 0.1s;
+  font-family: var(--komo-font);
+}
+
+.komo-modal-item:last-child { border-bottom: none; }
+.komo-modal-item:hover { background: var(--komo-overlay); color: var(--komo-text); }
+.komo-modal-item.active {
+  color: var(--komo-teal);
+  background: rgba(137, 220, 235, 0.05);
+}
+
+/* Modal buttons */
+.komo-modal-btns {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.komo-modal-btn {
+  flex: 1;
+  padding: 5px 12px;
+  font-size: 0.7rem;
+  font-family: var(--komo-font);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  cursor: pointer;
+  transition: all 0.15s;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.komo-btn-cancel {
+  background: transparent;
+  color: var(--komo-muted);
+}
+
+.komo-btn-cancel:hover {
+  border-color: var(--komo-border-hover);
+  color: var(--komo-text);
+}
+
+.komo-btn-save {
+  background: rgba(245, 194, 231, 0.1);
+  border-color: var(--komo-border-sakura);
+  color: var(--komo-sakura);
+}
+
+.komo-btn-save:hover {
+  background: rgba(245, 194, 231, 0.2);
+  border-color: var(--komo-sakura);
+}
+
+.komo-btn-delete {
+  background: rgba(243, 139, 168, 0.1);
+  border-color: rgba(243, 139, 168, 0.3);
+  color: var(--komo-red);
+}
+
+.komo-btn-delete:hover {
+  background: rgba(243, 139, 168, 0.2);
+  border-color: var(--komo-red);
+}
+
+/* Confirm modal styles */
+.komo-confirm-modal {
+  text-align: center;
+  padding: 28px 24px;
+}
+
+.komo-confirm-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.komo-confirm-icon {
+  font-size: 2.2rem;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+.komo-confirm-title {
+  font-size: 0.75rem;
+  color: var(--komo-sakura);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+.komo-confirm-title::before {
+  content: '// ';
+  color: var(--komo-muted);
+}
+
+.komo-confirm-message {
+  font-size: 0.85rem;
+  color: var(--komo-text);
+  line-height: 1.5;
+}
+
+/* ──────────────────────────────────────────────
+   CONTEXT MENU
+   ────────────────────────────────────────────── */
+.komo-ctx-menu {
+  position: fixed;
+  z-index: 9999;
+  background: var(--komo-surface);
+  border: 1px solid var(--komo-border-hover);
+  border-radius: var(--komo-radius);
+  box-shadow: var(--komo-shadow);
+  min-width: 120px;
+  overflow: hidden;
+}
+
+.komo-ctx-item {
+  padding: 8px 14px;
+  font-size: 0.72rem;
+  color: var(--komo-sub);
+  cursor: pointer;
+  font-family: var(--komo-font);
+  letter-spacing: 0.04em;
+  transition: background 0.1s;
+}
+
+.komo-ctx-item:hover { background: var(--komo-overlay); color: var(--komo-text); }
+.komo-ctx-del:hover { color: var(--komo-red) !important; }
+
+
+/* ──────────────────────────────────────────────
+   ANIMATIONS
+   ────────────────────────────────────────────── */
+@keyframes komo-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.komo-header-block { animation: komo-fade-in 0.35s ease; }
+.komo-grid-block   { animation: komo-fade-in 0.4s ease 0.05s both; }
+.komo-bottom-block { animation: komo-fade-in 0.45s ease 0.1s both; }
+
+@keyframes komo-pulse-dot {
+  0%, 100% { box-shadow: 0 0 4px rgba(245,194,231,0.3); }
+  50%       { box-shadow: 0 0 10px rgba(245,194,231,0.6); }
+}
+
+.komo-dot.on { animation: komo-pulse-dot 2s ease infinite; }
+
+/* ──────────────────────────────────────────────
+   RESPONSIVE ADJUSTMENTS
+   ────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .komo-header {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+  }
+  .komo-clock-block {
+    grid-column: 1 / -1;
+    order: -1;
+    align-items: center;
+  }
+  .komo-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .komo-col-right {
+    display: none;
+  }
+  .komo-week-hdr,
+  .komo-habit-row {
+    grid-template-columns: 100px repeat(7, 24px) 36px;
+  }
+  .komo-bottom-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── TO DO + SEARCH (side by side) ─────────── */
+
+.komo-bottom-pair {
+  display: grid;
+  font-family: var(--komo-font);
+  grid-template-columns: 1fr 1fr;
+  gap: var(--komo-gap);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 5;
+}
+
+@media (max-width: 600px) {
+  .komo-bottom-pair { grid-template-columns: 1fr; }
+}
+
+.komo-todo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--komo-gap);
+}
+
+.komo-todo-input,
+.komo-search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--komo-overlay);
+  border: 1px solid var(--komo-border);
+  border-radius: var(--komo-radius);
+  padding: 8px 12px;
+  color: var(--komo-text);
+  transition: border-color 0.15s ease;
+  font-family: inherit;
+}
+
+
+.komo-todo-input:focus,
+.komo-search-input:focus {
+  outline: none;
+  box-shadow: none;
+  border-color: var(--komo-border-hover);
+}
+
+.komo-todo-list {
+  display: flex;
+  max-height: 350px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--komo-faint) transparent;
+  font-size: 15px;
+  flex-direction: column;
+}
+
+.komo-todo-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 2px;
+}
+
+.komo-todo-check {
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--komo-border-hover);
+}
+
+.komo-todo-text {
+  flex: 1;
+  cursor: pointer;
+  word-break: break-word;
+  transition: opacity 0.15s ease;
+}
+
+.komo-todo-done .komo-todo-text {
+  text-decoration: line-through;
+  opacity: 0.45;
+}
+
+.komo-todo-del {
+  opacity: 0;
+  cursor: pointer;
+  padding: 0 4px;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.komo-todo-row:hover .komo-todo-del { opacity: 0.6; }
+.komo-todo-del:hover { opacity: 1; color: var(--komo-red); }
+
+.komo-todo-empty {
+  opacity: 0.45;
+  padding: 6px 2px;
+}
+
+/* ── Search box ── */
+.komo-search-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--komo-gap);
+  overflow: visible;     /* lets the results extend past the box edge */
+}
+
+.komo-search-field {
+  width: 100%;
+  align-self: stretch;
+}
+
+.komo-search-results {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  max-height: 320px;
+  overflow-y: auto;
+  box-sizing: border-box;
+  font-family: var(--komo-font);
+  color: var(--komo-text);
+  background: var(--background-primary);   /* solid, so nothing shows through */
+  border: 1px solid var(--komo-border-hover);
+  border-radius: var(--komo-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  padding: 4px;
+}
+
+
+.komo-search-box .komo-search-input {
+  width: 100%;
+}
+
+.komo-search-results.komo-search-open {
+  display: block;
+}
+
+.komo-search-item {
+  padding: 7px 10px;
+  border-radius: calc(var(--komo-radius) - 2px);
+  cursor: pointer;
+}
+
+.komo-search-active {
+  background: var(--komo-overlay);
+}
+
+.komo-search-name {
+  font-size: 0.85rem;
+}
+
+.komo-search-path {
+  font-size: 0.7rem;
+  opacity: 0.5;
+}
+
+.komo-search-empty {
+  padding: 7px 10px;
+  opacity: 0.45;
+  font-size: 0.85rem;
+}
+
+
+
+
+
