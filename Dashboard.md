@@ -1,5 +1,5 @@
 ```dataviewjs
-// Dashboard-QUOTES
+// Dashboard-Komorebi
 
 const wrap = dv.container.createDiv({ cls: 'komo-quotes' });
 const quotes = [
@@ -11,9 +11,10 @@ const quotes = [
 const pick = quotes[Math.floor(Math.random() * quotes.length)];
 wrap.createDiv({ cls: 'komo-quote-text', text: pick.text });
 wrap.createDiv({ cls: 'komo-quote-author', text: pick.author });
+
 ```
 ```dataviewjs
-// Dashboard-MAIN TITLE / HEADER
+// Dashboard-Komorebi
 // more dashboards → https://github.com/InlitX/Obsidian-Dashboard-Gallery
 
 const wrap = dv.container.createDiv({ cls: 'komo-header-block' });
@@ -579,8 +580,9 @@ renderCards();
 wrap.createDiv({ cls: 'komo-divider' });
 ```
 ```dataviewjs
-// Dashboard-TO DO LIST + SEARCH BAR
+// Dashboard-Komorebi: to-do list (left) + note search (right)
 
+// ── Row that holds both boxes side by side ──
 const pair = dv.container.createDiv({ cls: 'komo-bottom-pair' });
 
 // ══════════════════════════════════════════════
@@ -784,4 +786,3 @@ searchInput.addEventListener('keydown', e => {
     }
 });
 ```
-
