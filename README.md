@@ -7,6 +7,7 @@ Based on Dashboard-Komorebi by InlitX https://github.com/InlitX/Obsidian-Dashboa
 To use this dashboard you will need the following plugins:
 - Dataview
 - Banners reloaded
+
 Both can be found in the community plugins in obsidian directly. 
 
 # How to install & use
