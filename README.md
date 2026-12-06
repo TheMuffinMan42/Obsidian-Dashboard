@@ -12,7 +12,7 @@ Both can be found in the community plugins in obsidian directly.
 
 ## How to install & use
 
-1. Download Dataview plugin from Obsidian, and enable javascript queries in the settings.
+1. Download Dataview plugin, and enable javascript queries in the settings.
 2. Download Banners reloaded plugin.
 3. Copy `Dashboard.md` anywhere into your vault.
 4. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
