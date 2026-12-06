@@ -23,6 +23,8 @@ To use this dashboard you will need the following plugins:
 
 For the weather API, you can download a free API key at https://openweathermap.org/. It might take about half an hour before it starts working.
 
+To change colours and such to match your own themes, simply modify the css file by changing the values of the hex colours at the start of the file.
+
 ## Additional Info
 
 For the banner, I use Banners Reloaded by dgcreations00 https://github.com/dgcreations00/obsidian-banners-reloaded. If you use this plugin, you can change `Content start margin` in its settings to move the quotes to overlay over the banner itself, which is how I've got it set up.
