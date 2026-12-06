@@ -1,18 +1,18 @@
 /*
-  Dashboard-Komorebi.css
-  木漏れ日 — Sunlight filtering through leaves
-  Arch Linux ricing meets anime minimalism
-  Catppuccin Mocha palette · JetBrains Mono
-  Designed by InlitX
-*/
+ * Dashboard-Komorebi.css
+ * 木漏れ日 — Sunlight filtering through leaves
+ * Arch Linux ricing meets anime minimalism
+ * Catppuccin Mocha palette · JetBrains Mono
+ * Designed by InlitX
+ */
 
 @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,299;1,299&display=swap');
 
 /* ──────────────────────────────────────────────
-   DESIGN TOKENS
-   ────────────────────────────────────────────── */
+ *  DESIGN TOKENS
+ *  ────────────────────────────────────────────── */
 
 :root {
   --komo-base:          #0d0e14;
@@ -61,8 +61,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   QUOTES
-   ────────────────────────────────────────────── */
+ *  QUOTES
+ *  ────────────────────────────────────────────── */
 
 .komo-quotes {
   align-items: center;
@@ -97,8 +97,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   OBSIDIAN READING VIEW RESET
-   ────────────────────────────────────────────── */
+ *  OBSIDIAN READING VIEW RESET
+ *  ────────────────────────────────────────────── */
 
 .komo-header-block,
 .komo-grid-block {
@@ -117,8 +117,8 @@
 .komo-grid-block p { margin: 0 !important; }
 
 /* ──────────────────────────────────────────────
-   HEADER BLOCK
-   ────────────────────────────────────────────── */
+ *  HEADER BLOCK
+ *  ────────────────────────────────────────────── */
 
 .komo-header {
   display: grid;
@@ -163,7 +163,7 @@
 .komo-title {
   font-size: 2rem;
   font-weight: 700;
-  color: var(--komo-sakura);
+  color: var(--komo-text);
   letter-spacing: 0.08em;
   line-height: 1;
   cursor: text;
@@ -243,7 +243,7 @@
 .komo-greet-jp {
   font-size: 1.1rem;
   font-weight: 600;
-  color: var(--komo-lavender);
+  color: var(--komo-text);
   font-family: var(--komo-font);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -300,8 +300,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   SHARED CARD STYLES
-   ────────────────────────────────────────────── */
+ *  SHARED CARD STYLES
+ *  ────────────────────────────────────────────── */
 
 .komo-card {
   background: var(--komo-surface);
@@ -318,7 +318,7 @@
 .komo-label {
   font-size: 0.6rem;
   font-weight: 500;
-  color: var(--komo-sakura);
+  color: var(--komo-text);
   opacity: 0.75;
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -337,8 +337,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   MAIN GRID BLOCK
-   ────────────────────────────────────────────── */
+ *  MAIN GRID BLOCK
+ *  ────────────────────────────────────────────── */
 
 .komo-grid {
   display: grid;
@@ -404,8 +404,8 @@
 .komo-act-btn:hover .komo-act-lbl { color: var(--komo-sub); }
 
 /* ──────────────────────────────────────────────
-   BIG WIDGETS (WEATHER + MUSIC)
-   ────────────────────────────────────────────── */
+ *  BIG WIDGETS (WEATHER + MUSIC)
+ *  ────────────────────────────────────────────── */
 
 .komo-big-widget {
   min-height: 160px;
@@ -498,8 +498,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   CENTER — RELATED CARDS (BIG)
-   ────────────────────────────────────────────── */
+ *  CENTER — RELATED CARDS (BIG)
+ *  ────────────────────────────────────────────── */
 
 .komo-col-center {
   display: flex;
@@ -550,7 +550,7 @@
 .komo-cards-container::-webkit-scrollbar-thumb { background: var(--komo-faint); border-radius: 2px; }
 
 .komo-cards-big {
-  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
 }
 
 .komo-cards-empty {
@@ -675,8 +675,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   MODAL
-   ────────────────────────────────────────────── */
+ *  MODAL
+ *  ────────────────────────────────────────────── */
 
 .komo-modal-overlay {
   position: fixed;
@@ -822,8 +822,8 @@
 }
 
 /* ──────────────────────────────────────────────
-   ANIMATIONS
-   ────────────────────────────────────────────── */
+ *  ANIMATIONS
+ *  ────────────────────────────────────────────── */
 
 @keyframes komo-fade-in {
   from { opacity: 0; transform: translateY(6px); }
@@ -835,8 +835,8 @@
 .komo-grid-block { animation: komo-fade-in 0.4s ease 0.05s both; }
 
 /* ──────────────────────────────────────────────
-   RESPONSIVE ADJUSTMENTS
-   ────────────────────────────────────────────── */
+ *  RESPONSIVE ADJUSTMENTS
+ *  ────────────────────────────────────────────── */
 
 @media (max-width: 900px) {
   .komo-header {
