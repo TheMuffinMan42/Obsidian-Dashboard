@@ -12,7 +12,7 @@ To use this dashboard you will need the following plugins:
 - Dataview
 - Quickadd (optional)
 
-## How to install & use
+## How to install
 
 1. Download Dataview plugin, and enable javascript queries in the settings.
 2. Copy `Dashboard.css` into `<your vault>/.obsidian/snippets/`.
@@ -23,9 +23,11 @@ To use this dashboard you will need the following plugins:
 
 For the weather API, you can download a free API key at https://openweathermap.org/. It might take about half an hour before it starts working.
 
-To change colours and such to match your own themes, simply modify the css file by changing the values of the hex colours at the start of the file.
+## Customising
 
-If you'd like to add your own quotes to the quotes list, simply add them to the javascript within dashboard.md. A random one will be picked from the list each time the dashboard is opened.
+To change colours to match your own themes, simply modify the css file by changing the values of the hex colours at the start of the file.
+
+If you'd like to add your own quotes to the quotes list, add them to the javascript within dashboard.md. A random one will be picked from the list each time the dashboard is opened.
 
 The title of the dashboard and subtext is also editible from reading view. Click on the title to type your own!
 
